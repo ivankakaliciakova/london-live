@@ -1,0 +1,99 @@
+# Builds the iPhone app on Codemagic's cloud Macs and sends it to TestFlight / App Store Connect.
+# Before the first build, change the two values marked CHANGE below (see APP-STORE.md).
+workflows:
+  ios-app-store:
+    name: London live for iPhone
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: App Store key      # CHANGE if you name the key differently in Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.londonlive.arrivals   # must match appId in capacitor.config.json
+      vars:
+        APP_STORE_APPLE_ID: 0000000000      # CHANGE to the app's Apple ID number from App Store Connect
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install
+        script: npm install
+      - name: Create the iPhone project
+        script: |
+          npm run build
+          [ -d ios ] || npx cap add ios
+          npx @capacitor/assets generate --ios --iconBackgroundColor '#0019a8' --splashBackgroundColor '#ffffff'
+          npx cap sync ios
+      - name: Permission texts shown to users
+        script: |
+          PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'Shows the stops and stations closest to you.'" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'London live'" "$PLIST" || true
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Build number
+        script: |
+          cd ios/App
+          LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          agvtool new-version -all $((LATEST + 1))
+      - name: Build
+        script: xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  android-play-store:
+    name: London live for Android
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      android_signing:
+        - upload_key                        # CHANGE if you name the keystore differently in Codemagic
+      groups:
+        - google_play                       # holds GCLOUD_SERVICE_ACCOUNT_CREDENTIALS (see APP-STORE.md)
+      node: 20
+      java: 21
+    scripts:
+      - name: Install
+        script: npm install
+      - name: Create the Android project
+        script: |
+          npm run build
+          [ -d android ] || npx cap add android
+          npx @capacitor/assets generate --android --iconBackgroundColor '#0019a8' --splashBackgroundColor '#ffffff'
+          npx cap sync android
+      - name: Location and notification permissions
+        script: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q ACCESS_COARSE_LOCATION "$M" || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />#' "$M"
+      - name: Version and signing
+        script: |
+          G=android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode $((BUILD_NUMBER + 1))/" "$G"
+          cat >> "$G" <<'EOF'
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("CM_KEYSTORE_PATH"))
+                      storePassword System.getenv("CM_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("CM_KEY_ALIAS")
+                      keyPassword System.getenv("CM_KEY_PASSWORD")
+                  }
+              }
+              buildTypes { release { signingConfig signingConfigs.release } }
+          }
+          EOF
+      - name: Build
+        script: cd android && ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true

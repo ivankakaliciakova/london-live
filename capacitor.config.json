@@ -1,0 +1,14 @@
+{
+  "appId": "com.londonlive.arrivals",
+  "appName": "London live",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#000000"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#0019a8"
+    }
+  }
+}

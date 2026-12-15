@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>London live</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="London live">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0c0c;--mute:#505a5f;--grey:#f3f3f3;--line:#d8d8d8;--blue:#0019a8;--link:#1d70b8;--red:#dc241f;--focus:#ffdd00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 "Nunito Sans",Arial,sans-serif}
+a{color:var(--link)}
+button{font:inherit;cursor:pointer}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:0;box-shadow:0 0 0 5px var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.util{background:#000;color:#fff;font-weight:800;font-size:15px}
+.util .wrap{display:flex;justify-content:flex-end;gap:24px;padding-block:12px}
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;min-height:76px}
+.brand{font-weight:800;font-size:22px;color:var(--blue);background:none;border:0;padding:0;margin-right:8px}
+.nav button.l{background:none;border:0;padding:8px 0;font-weight:800;color:var(--ink);font-size:17px;min-height:44px}
+.nav .sp{flex:1}
+.crumbs{background:var(--grey)}
+.crumbs .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:14px;font-size:16px}
+.crumbs button{background:#e6e6e6;border:0;padding:6px 12px;color:var(--link);min-height:36px}
+.crumbs span{padding:6px 12px;background:#ececec}
+.hero{background:var(--grey);padding:20px 0 30px}
+.hero h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:600;border-left:12px solid var(--bar,#009fe0);padding-left:16px}
+.hero p{margin:10px 0 0 28px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;padding-top:28px;padding-bottom:48px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--grey);margin-bottom:24px}
+.panel h2{margin:0;font-size:22px;font-weight:600;padding:14px 16px}
+.panel .in{padding:0 12px 12px}
+.status{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line)}
+.status li+li{border-top:1px solid var(--line)}
+.status button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;width:100%;border:0;background:#fff;padding:0;text-align:left;align-items:stretch;min-height:52px}
+.status .nm{padding:12px 14px;color:#fff;font-weight:600}
+.status .st{padding:12px 14px;color:var(--link)}
+.status .st.bad{color:#b10e1e;font-weight:800}
+.status .ch,.lines .ch{align-self:center;color:var(--link);font-size:22px;line-height:1}
+.reason{background:#fff;border:1px solid var(--line);border-top:0;padding:10px 14px;font-size:15px;color:var(--mute)}
+.lines{list-style:none;margin:0;padding:0 12px 12px}
+.lines button{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;border:0;border-left:12px solid var(--c);padding:10px 14px;font-size:19px;text-align:left;min-height:48px;margin-top:1px}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input{font:inherit;font-size:17px;flex:1 1 240px;padding:12px;border:2px solid var(--ink);border-radius:0}
+.btn{min-height:48px;padding:0 18px;border:1px solid #b1b4b6;background:#fff;color:var(--link);font-weight:600;box-shadow:0 2px 0 #b1b4b6}
+.btn.dark{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 2px 0 #000}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 16px}
+.tabs button{border:0;background:#1d5fa8;color:#fff;padding:10px 14px;min-height:46px;font-size:17px}
+.tabs button.on{background:#25272a;position:relative}
+.tabs button.on::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#25272a}
+.res{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line)}
+.res button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:12px 6px;min-height:52px;color:var(--ink)}
+.res button:hover,.stations button:hover{background:#f7f7f7}
+.res small{color:var(--mute)}
+h3{font-size:22px;font-weight:600;margin:24px 0 10px}
+.msg{color:var(--mute)}
+.pick{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:8px 0 22px}
+.pick label{display:grid;gap:6px;font-weight:600;font-size:19px;flex:1 1 280px}
+select{font:inherit;font-size:17px;padding:10px;border:1px solid var(--ink);border-radius:0;background:#fff;min-height:48px}
+.stations{list-style:none;margin:0;padding:0;position:relative}
+.stations li{position:relative}
+.stations li::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:8px;background:var(--c)}
+.stations li:first-child::before{top:50%}.stations li:last-child::before{bottom:50%}
+.stations button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:#fff;padding:14px 16px 14px 76px;min-height:64px;color:var(--ink);font-size:18px}
+.stations li:nth-child(odd) button{background:var(--grey)}
+.stations .dot{position:absolute;left:22px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #000;z-index:1}
+.stations .tick{position:absolute;left:38px;top:50%;width:10px;height:5px;margin-top:-2px;background:var(--c);z-index:1}
+.ix{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.ix i{display:block;width:32px;height:6px;background:var(--c)}
+.ix b{font-size:12px;font-weight:800;color:var(--red);border:2px solid var(--red);padding:0 4px;line-height:1.3}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chips button{min-height:40px;padding:0 12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.arr{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.arr li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.badge{min-width:64px;text-align:center;font-weight:800;font-size:15px;padding:6px 8px;color:#fff}
+.dest{font-weight:600}
+.dest small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.min{text-align:right;font-weight:800;font-size:20px;white-space:nowrap}
+.min small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.arr li{grid-template-columns:auto minmax(0,1fr) auto 44px}
+.bell{width:44px;height:44px;border:0;background:none;font-size:20px;opacity:.3;filter:grayscale(1);padding:0}
+.bell.on{filter:none}
+.bell.on{opacity:1}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:#0b0c0c;color:#fff;padding:12px 16px;max-width:calc(100% - 32px);font-size:15px;transition:transform .25s;z-index:9}
+#toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.shot .crumbs,.shot .hero p,.shot .meta,.shot .chips[data-k=line]{display:none}
+.shot .hero{padding:16px 0 18px}.shot .hero h1{font-size:30px}.shot .grid{padding-top:4px}
+.shot #toast{bottom:150px}
+.due{color:#00703c}.late{color:#b35c00}.cancel{color:#b10e1e;font-size:16px}
+.notice{border-left:6px solid #f47738;background:#fff7f1;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.meta{color:var(--mute);font-size:15px;margin:-4px 0 14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.keyform{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+footer{background:#000;color:#fff;padding:36px 0 calc(36px + env(safe-area-inset-bottom));font-size:15px}
+.util{padding-top:env(safe-area-inset-top)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+body{-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){
+  .util .wrap{padding-block:8px;font-size:13px}
+  .nav .wrap{min-height:56px;gap:0 16px}
+  .brand{font-size:19px;width:100%;text-align:left;padding-top:8px}
+  .nav button.l{font-size:15px}
+  .hero{padding:12px 0 18px}.hero h1{border-left-width:8px;padding-left:12px}.hero p{margin-left:20px;font-size:15px}
+  .grid{padding-top:16px;gap:16px}
+  .status button{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 20px}
+  .status .nm,.status .st{padding:12px 10px}
+  .stations li::before{left:18px}.stations .dot{left:10px}.stations .tick{left:26px}
+  .stations button{padding-left:50px;font-size:16px}
+  .arr li{gap:10px}.badge{min-width:48px;font-size:14px;padding:5px 6px}.min{font-size:18px}
+}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><span>Live times · Powered by TfL Open Data</span></div></div>
+<div class="nav"><div class="wrap">
+  <button class="brand" type="button" data-go="">London live</button>
+  <button class="l" type="button" data-go="">Status updates</button>
+  <button class="l" type="button" data-go="lines">Lines</button>
+  <button class="l" type="button" data-go="saved">Saved</button>
+  <span class="sp"></span>
+  <button class="l" type="button" id="navsearch">Search</button>
+</div></div>
+<div class="crumbs"><div class="wrap" id="crumbs"></div></div>
+<div class="hero"><div class="wrap"><h1 id="title">Status updates</h1><p id="sub"></p></div></div>
+<div class="wrap grid">
+  <div id="main"></div>
+  <aside><div class="panel"><h2>View another line</h2><ul class="lines" id="side"></ul></div></aside>
+</div>
+<footer><div class="wrap">London data: Powered by TfL Open Data. Contains OS data © Crown copyright and database rights.<br>
+National Rail data: Rail Data Marketplace (optional, needs your own key).
+<p><button type="button" class="btn" id="forget">Remove my National Rail key</button></p></div></footer>
+<script src="stations.js"></script>
+<script>
+{
+const API = 'https://api.tfl.gov.uk';
+const RAIL_APIS = [
+  'https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepartureBoard/',
+  'https://api1.raildata.org.uk/1010-live-departure-board-dep/LDBWS/api/20220120/GetDepartureBoard/',
+  'https://api1.raildata.org.uk/1010-live-departure-board-dep1_1/LDBWS/api/20220120/GetDepartureBoard/',
+  'https://api1.raildata.org.uk/1010-live-arrival-and-departure-boards-arr-and-dep1_1/LDBWS/api/20220120/GetArrDepBoardWithDetails/'
+];
+const STATIONS = window.RAIL_STATIONS || [];
+// ?shot (used only to make App Store screenshots): hides the status box on stop pages;
+// ?shot=alert also shows what setting an arrival alert looks like.
+const SHOT = new URLSearchParams(location.search).get('shot');
+if (SHOT) document.documentElement.classList.add('shot');
+const TRAIN_MODES = 'tube,dlr,overground,elizabeth-line,tram';
+const COLORS = {bakerloo:'#b36305',central:'#e32017',circle:'#ffd329','district':'#00782a','hammersmith-city':'#f3a9bb',jubilee:'#a0a5a9',metropolitan:'#9b0056',northern:'#000000',piccadilly:'#003688',victoria:'#0098d4','waterloo-city':'#95cdba',dlr:'#00afad',elizabeth:'#6950a1',tram:'#5fb526',liberty:'#61686b',lioness:'#faa61a',mildmay:'#0077ad',suffragette:'#5bbd72',weaver:'#823a62',windrush:'#ed1b00',bus:'#dc241f',rail:'#1c3f94'};
+const DARK_TEXT = new Set(['circle','hammersmith-city','waterloo-city','lioness','jubilee']);
+const SEARCH_MODES = [
+  {k:'all', t:'All', m:'bus,' + TRAIN_MODES},
+  {k:'train', t:'Trains', m:TRAIN_MODES},
+  {k:'bus', t:'Buses', m:'bus'},
+  {k:'rail', t:'National Rail', m:''}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const unent = s => String(s ?? '').replace(/&harr;/g, '↔').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
+  del(k){ try { localStorage.removeItem(k) } catch {} }
+};
+async function get(path){
+  const r = await fetch(API + path);
+  if (!r.ok) throw new Error('London (TfL) error ' + r.status);
+  return r.json();
+}
+const baseName = n => String(n || '').toLowerCase().replace(/ (underground|dlr|rail|tram) (station|stop)$/, '').replace(/\./g, '').replace(/ and /g, ' & ').trim();
+const RAIL_NAMES = new Set(STATIONS.flatMap(r => { const b = baseName(r[1]); return [b, b.replace(/^london /, '')]; }));
+const color = id => COLORS[id] || '#505a5f';
+const fg = id => DARK_TEXT.has(id) ? '#0b0c0c' : '#fff';
+
+let lines = [];          // line status list
+let lineStamp = 0;
+let timer = null;
+let view = '';           // current hash
+let mode = store.get('la-mode', 'all');
+
+// ---------- page chrome ----------
+function chrome(title, sub, bar, crumbs){
+  $('title').textContent = title;
+  $('sub').textContent = sub || '';
+  $('title').style.setProperty('--bar', bar || '#009fe0');
+  $('crumbs').innerHTML = '<button type="button" data-go="" aria-label="Home">Home</button>' +
+    (crumbs || []).map(c => c.go != null ? `<button type="button" data-go="${esc(c.go)}">${esc(c.t)}</button>` : `<span>${esc(c.t)}</span>`).join('');
+  document.title = title + ' · London live';
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g){ go(g.dataset.go); }
+});
+function go(h){
+  if (location.hash.slice(1) === h) route(); else location.hash = h;
+  window.scrollTo(0, 0);
+}
+$('navsearch').addEventListener('click', () => { go(''); setTimeout(() => $('q') && $('q').focus(), 50); });
+
+async function loadLines(force){
+  if (!force && lines.length && Date.now() - lineStamp < 60000) return lines;
+  const d = await get('/Line/Mode/' + TRAIN_MODES + '/Status');
+  const order = ['tube','elizabeth-line','overground','dlr','tram'];
+  lines = d.map(l => {
+    const sts = l.lineStatuses || [];
+    const worst = sts.slice().sort((a, b) => a.statusSeverity - b.statusSeverity)[0] || {};
+    return {id: l.id, name: l.name, mode: l.modeName,
+      status: [...new Set(sts.map(s => s.statusSeverityDescription))].join(', ') || 'No information',
+      good: (worst.statusSeverity ?? 10) >= 10,
+      reasons: [...new Set(sts.map(s => s.reason).filter(Boolean))]};
+  }).sort((a, b) => a.name.localeCompare(b.name));
+  lineStamp = Date.now();
+  drawSide();
+  return lines;
+}
+function drawSide(){
+  $('side').innerHTML = lines.map(l => `<li><button type="button" data-go="line-${esc(l.id)}" style="--c:${color(l.id)}"><span>${esc(l.name)}</span><span class="ch">›</span></button></li>`).join('');
+}
+function statusRows(list){
+  return '<ul class="status">' + list.map(l => `<li><button type="button" data-go="line-${esc(l.id)}">
+    <span class="nm" style="background:${color(l.id)};color:${fg(l.id)}">${esc(l.name)}</span>
+    <span class="st ${l.good ? '' : 'bad'}">${esc(l.status)}</span><span class="ch">›</span></button>
+    ${l.reasons.length ? `<div class="reason">${l.reasons.map(esc).join('<br>')}</div>` : ''}</li>`).join('') + '</ul>';
+}
+
+// ---------- router ----------
+async function route(){
+  clearInterval(timer);
+  view = decodeURIComponent(location.hash.slice(1));
+  const [kind, ...rest] = view.split('-');
+  const arg = rest.join('-');
+  try {
+    if (kind === 'line' && arg) await showLine(arg);
+    else if (kind === 'stop' && arg) await showStop(arg);
+    else if (kind === 'rail' && arg) await showRail(arg.toUpperCase());
+    else if (kind === 'lines') await showAllLines();
+    else if (kind === 'saved') showSaved();
+    else await showHome();
+  } catch(err){
+    $('main').innerHTML = `<p class="msg">Couldn't load this page: ${esc(err.message)}</p>`;
+  }
+}
+window.addEventListener('hashchange', route);
+
+// ---------- home ----------
+async function showHome(){
+  chrome('Status updates', 'Live line status and arrivals for every London line, stop and station.', '#009fe0');
+  $('main').innerHTML = `
+    <div class="search"><input id="q" type="search" placeholder="Station, stop or line, e.g. Victoria" autocomplete="off" aria-label="Search"><button type="button" class="btn" id="near">Near me</button></div>
+    <div class="tabs" id="modes"></div>
+    <div id="results"></div>
+    <div id="savedmini"></div>
+    <div class="panel"><h2>Live status</h2><div class="in" id="status"><p class="msg">Loading line status…</p></div></div>`;
+  renderModes();
+  drawSavedInto($('savedmini'), true);
+  $('q').addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(search, 300); });
+  $('modes').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    mode = b.dataset.m; store.set('la-mode', mode); renderModes(); search();
+  });
+  $('near').addEventListener('click', near);
+  $('results').addEventListener('click', e => {
+    const b = e.target.closest('button[data-open]'); if (b) go(b.dataset.open);
+  });
+  const fill = async force => {
+    try { await loadLines(force); if ($('status')) $('status').innerHTML = statusRows(lines); }
+    catch(err){ if ($('status')) $('status').innerHTML = `<p class="msg">Couldn't load status: ${esc(err.message)}</p>`; }
+  };
+  await fill(false);
+  timer = setInterval(() => fill(true), 60000);
+}
+function renderModes(){
+  $('modes').innerHTML = SEARCH_MODES.map(m => `<button type="button" data-m="${m.k}" class="${m.k === mode ? 'on' : ''}">${m.t}</button>`).join('');
+}
+let deb;
+function showResults(title, items){
+  if (!$('results')) return;
+  if (!items.length){ $('results').innerHTML = `<p class="msg">${esc(title)}: nothing found.</p>`; return; }
+  $('results').innerHTML = `<h3>${esc(title)}</h3><ul class="res">` + items.map(s =>
+    `<li><button type="button" data-open="${esc(s.go)}"><span>${s.bar ? `<span style="display:inline-block;width:10px;height:18px;vertical-align:-3px;margin-right:8px;background:${s.bar}"></span>` : ''}${esc(s.name)}</span><small>${esc(s.extra || '')}</small></button></li>`).join('') + '</ul>';
+}
+const modeText = m => (m || []).map(x => ({'elizabeth-line':'Elizabeth line','national-rail':'National Rail',overground:'Overground',tube:'Underground',dlr:'DLR',bus:'Bus',tram:'Tram'})[x] || x).join(' · ');
+function railMatches(q, n){
+  const s = q.toLowerCase(), up = q.toUpperCase();
+  return STATIONS.filter(r => r[0] === up || r[1].toLowerCase().includes(s))
+    .sort((a, b) => (b[0] === up) - (a[0] === up) || a[1].toLowerCase().indexOf(s) - b[1].toLowerCase().indexOf(s) || a[1].length - b[1].length)
+    .slice(0, n).map(r => ({go: 'rail-' + r[0], name: r[1], extra: 'National Rail · ' + r[0]}));
+}
+async function search(){
+  const q = $('q') ? $('q').value.trim() : '';
+  if (q.length < 2){ $('results').innerHTML = ''; return; }
+  const lm = mode === 'bus' || mode === 'rail' ? [] : lines.filter(l => l.name.toLowerCase().includes(q.toLowerCase()))
+    .map(l => ({go: 'line-' + l.id, name: l.name + ' line', extra: l.status, bar: color(l.id)}));
+  if (mode === 'rail'){ showResults('National Rail stations', railMatches(q, 15)); return; }
+  $('results').innerHTML = '<p class="msg">Searching…</p>';
+  try {
+    const d = await get(`/StopPoint/Search/${encodeURIComponent(q)}?modes=${SEARCH_MODES.find(x => x.k === mode).m}&maxResults=15`);
+    if ($('q').value.trim() !== q) return;
+    showResults('Results', [...lm, ...(d.matches || []).map(x => ({go: 'stop-' + x.id, name: x.name, extra: modeText(x.modes)})), ...(mode === 'all' ? railMatches(q, 3) : [])]);
+  } catch(err){
+    showResults('Results (live search failed: ' + err.message + ')', [...lm, ...railMatches(q, 5)]);
+  }
+}
+function km(a, b, c, d){
+  const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+}
+function near(){
+  if (!navigator.geolocation){ $('results').innerHTML = '<p class="msg">Location is not available in this browser.</p>'; return; }
+  $('results').innerHTML = '<p class="msg">Finding stops near you…</p>';
+  navigator.geolocation.getCurrentPosition(async p => {
+    const {latitude: la, longitude: lo} = p.coords;
+    const rail = mode === 'all' || mode === 'rail'
+      ? STATIONS.map(r => ({r, d: km(la, lo, r[2], r[3])})).sort((a, b) => a.d - b.d).slice(0, mode === 'rail' ? 10 : 2)
+          .map(({r, d}) => ({go: 'rail-' + r[0], name: r[1], extra: 'National Rail · ' + (d < 1 ? Math.round(d * 1000) + ' m' : d.toFixed(1) + ' km')}))
+      : [];
+    if (mode === 'rail'){ showResults('Stations near you', rail); return; }
+    try {
+      const types = mode === 'bus' ? 'NaptanPublicBusCoachTram' : mode === 'train' ? 'NaptanMetroStation,NaptanRailStation' : 'NaptanPublicBusCoachTram,NaptanMetroStation,NaptanRailStation';
+      const d = await get(`/StopPoint?lat=${la}&lon=${lo}&stopTypes=${types}&radius=600`);
+      showResults('Near you', [...(d.stopPoints || []).slice(0, 15).map(s => ({go: 'stop-' + s.naptanId, name: s.commonName,
+        extra: [s.stopLetter && s.stopLetter !== '->' ? 'Stop ' + s.stopLetter : modeText(s.modes), Math.round(s.distance) + ' m'].join(' · ')})), ...rail]);
+    } catch(err){ showResults('Near you (London stops failed: ' + err.message + ')', rail); }
+  }, () => { $('results').innerHTML = '<p class="msg">Location was blocked. Search by name instead.</p>'; });
+}
+
+// ---------- all lines ----------
+async function showAllLines(){
+  chrome('Lines', 'Every Underground, Overground, Elizabeth line, DLR and tram line.', '#009fe0', [{t:'Lines'}]);
+  $('main').innerHTML = '<p class="msg">Loading…</p>';
+  await loadLines(true);
+  const groups = [['tube','London Underground'],['elizabeth-line','Elizabeth line'],['overground','London Overground'],['dlr','DLR'],['tram','Trams']];
+  $('main').innerHTML = groups.map(([m, t]) => {
+    const ls = lines.filter(l => l.mode === m);
+    return ls.length ? `<div class="panel"><h2>${t}</h2><div class="in">${statusRows(ls)}</div></div>` : '';
+  }).join('');
+}
+
+// ---------- one line ----------
+async function showLine(id){
+  await loadLines(false).catch(() => {});
+  const l = lines.find(x => x.id === id) || {id, name: id, status: '', good: true, reasons: []};
+  chrome(l.name, '', color(id), [{t:'Lines', go:'lines'}, {t:l.name}]);
+  $('main').innerHTML = `<div class="panel"><h2>Status</h2><div class="in">${statusRows([l]).replace(/data-go="[^"]*"/, '')}</div></div><div id="route"><p class="msg">Loading stations…</p></div>`;
+  let dir = store.get('la-dir-' + id, 'outbound');
+  let pick = 0;
+  const draw = async () => {
+    const d = await get(`/Line/${encodeURIComponent(id)}/Route/Sequence/${dir}`);
+    const byId = new Map((d.stations || []).map(s => [s.id, s]));
+    (d.stopPointSequences || []).forEach(seq => (seq.stopPoint || []).forEach(s => { if (!byId.has(s.id)) byId.set(s.id, s); }));
+    const routes = (d.orderedLineRoutes || []).map(r => ({name: unent(r.name), ids: r.naptanIds || []}));
+    if (!routes.length){ $('route').innerHTML = '<p class="msg">No station list available for this line.</p>'; return; }
+    if (pick >= routes.length) pick = 0;
+    const r = routes[pick];
+    $('route').innerHTML = `<div class="pick"><label>View stations by<select id="rsel">${routes.map((x, i) => `<option value="${i}" ${i === pick ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+      <button type="button" class="btn" id="flip">⇅ Switch direction</button></div>
+      <ul class="stations" style="--c:${color(id)}">${r.ids.map(sid => {
+        const s = byId.get(sid) || {name: sid};
+        const others = (s.lines || []).map(x => x.id).filter(x => x !== id && COLORS[x] && x !== 'bus');
+        const rail = !/overground|elizabeth/.test(l.mode || '') && ((s.modes || []).includes('national-rail') || RAIL_NAMES.has(baseName(s.name || s.commonName)));
+        const ix = others.length || rail;
+        return `<li><span class="${ix ? 'dot' : 'tick'}"></span><button type="button" data-go="stop-${esc(sid)}"><span>${esc(s.name || s.commonName)}${ix ? `<span class="ix">${others.map(o => `<i style="--c:${color(o)}" title="${esc(o)}"></i>`).join('')}${rail ? '<b>Rail</b>' : ''}</span>` : ''}</span><span class="ch" style="color:var(--link);font-size:22px">›</span></button></li>`;
+      }).join('')}</ul>`;
+    $('rsel').addEventListener('change', e => { pick = +e.target.value; draw().catch(fail); });
+    $('flip').addEventListener('click', () => { dir = dir === 'outbound' ? 'inbound' : 'outbound'; store.set('la-dir-' + id, dir); draw().catch(fail); });
+  };
+  const fail = err => { $('route').innerHTML = `<p class="msg">Couldn't load stations: ${esc(err.message)}</p>`; };
+  await draw().catch(fail);
+}
+
+// ---------- a stop or station (TfL) ----------
+function collect(node, out){
+  if ((node.lines || []).length) out.push(node.naptanId || node.id);
+  (node.children || []).forEach(c => collect(c, out));
+  return out;
+}
+async function showStop(id){
+  chrome('Loading…', '', '#009fe0', [{t:'Stations, stops & piers'}]);
+  $('main').innerHTML = '<p class="msg">Loading arrivals…</p>';
+  const d = await get('/StopPoint/' + encodeURIComponent(id));
+  const name = d.commonName || id;
+  const lineIds = [...new Set((d.lines || []).map(l => l.id))];
+  const mine = lineIds.filter(x => COLORS[x] && x !== 'bus');
+  chrome(name, modeText(d.modes), mine.length ? color(mine[0]) : '#dc241f', [{t:'Stations, stops & piers'}, {t:name}]);
+  // Hubs (HUB…), bus stop groups (490G…) and single platforms (9400…/9100…) never
+  // carry arrivals themselves; the stations and individual bus stops do.
+  const all = [...new Set(collect(d, []))];
+  const useful = all.filter(x => !/^(HUB|490G|9400|9100)/.test(x));
+  const ids = (useful.length ? useful : all).slice(0, 30);
+  const st = {type:'tfl', id, name, ids, filter:'all', line:'all', rows:[], at:0, problem:''};
+  await loadLines(false).catch(() => {});
+  const ls = lines.filter(l => mine.includes(l.id));
+  $('main').innerHTML = `${ls.length && !SHOT ? `<div class="panel"><h2>Status</h2><div class="in">${statusRows(ls)}</div></div>` : ''}<div id="board"></div>`;
+  await board(st);
+}
+
+async function fetchTfl(st){
+  // TfL no longer accepts several stops in one request (it answers 404), so ask
+  // each stop on its own and keep whatever succeeds.
+  const res = await Promise.allSettled(st.ids.map(i => get(`/StopPoint/${encodeURIComponent(i)}/Arrivals`)));
+  const ok = res.filter(r => r.status === 'fulfilled');
+  if (!ok.length && res.length) throw res[0].reason;
+  const seen = new Map();
+  ok.flatMap(r => r.value).forEach(a => seen.set(a.id, a));
+  return [...seen.values()].map(a => {
+    const bus = a.modeName === 'bus';
+    const key = bus ? 'bus' : a.lineId;
+    const place = a.platformName && a.platformName !== 'null' ? a.platformName : '';
+    return {
+      key: a.id, line: a.lineName, lineId: a.lineId, bg: color(key), fg: fg(key),
+      dest: (a.destinationName || a.towards || 'Check front of train').replace(/ (Underground|DLR|Rail) Station$/, ''),
+      group: place, groupLabel: bus && place.length <= 3 ? 'Stop ' + place : place,
+      sub: [bus && place ? 'Stop ' + place : place, bus && a.towards && a.towards !== 'null' ? 'towards ' + a.towards : '', a.currentLocation].filter(Boolean).join(' · '),
+      secs: a.timeToStation
+    };
+  }).sort((a, b) => a.secs - b.secs);
+}
+
+// ---------- National Rail ----------
+const f = (o, k) => o == null ? undefined : o[k] ?? o[k[0].toUpperCase() + k.slice(1)];
+function secsUntil(hhmm){
+  const m = /^(\d\d):(\d\d)$/.exec(hhmm || ''); if (!m) return null;
+  const now = new Date(), t = new Date(now);
+  t.setHours(+m[1], +m[2], 0, 0);
+  let s = (t - now) / 1000;
+  if (s < -6 * 3600) s += 86400;
+  if (s > 18 * 3600) s -= 86400;
+  return Math.round(s);
+}
+async function showRail(crs){
+  const row = STATIONS.find(r => r[0] === crs);
+  const name = row ? row[1] : crs;
+  chrome(name, 'National Rail · ' + crs, COLORS.rail, [{t:'National Rail'}, {t:name}]);
+  const st = {type:'rail', id:crs, name, filter:'all', line:'all', rows:[], at:0, problem:''};
+  // Free extra: London lines that also call here (Overground, Elizabeth line…) via TfL.
+  $('main').innerHTML = '<div id="board"></div><div id="tflhere"></div>';
+  if (row) findTflTwin(row).catch(() => {});
+  if (!store.get('la-rail-key', '')){ keyHelp(st); return; }
+  await board(st);
+}
+async function findTflTwin(row){
+  const d = await get(`/StopPoint?lat=${row[2]}&lon=${row[3]}&stopTypes=NaptanRailStation,NaptanMetroStation&radius=300`);
+  const s = (d.stopPoints || [])[0];
+  if (!s || !$('tflhere')) return;
+  $('tflhere').innerHTML = `<div class="panel" style="margin-top:24px"><h2>London trains here</h2><div class="in"><ul class="res" style="margin:0"><li><button type="button" data-go="stop-${esc(s.naptanId)}"><span>${esc(s.commonName)}</span><small>Free live times · ${esc(modeText(s.modes))}</small></button></li></ul></div></div>`;
+}
+function keyHelp(st, err){
+  $('board').innerHTML = `
+    ${err ? `<div class="notice">${esc(err)}</div>` : ''}
+    <h3>Live National Rail departures</h3>
+    <p>Mainline trains (Southern, Thameslink, Avanti and others) come from National Rail, not TfL. Their live departure board is free, but needs your own key:</p>
+    <ol>
+      <li>Create an account at <a href="https://raildata.org.uk" target="_blank" rel="noopener">raildata.org.uk</a>.</li>
+      <li>Search the products for <b>Live Departure Board</b> (the one made by Rail Delivery Group, listed at £0) and subscribe. Don't pick a paid product: you don't need one.</li>
+      <li>Open <b>My subscriptions</b>, then that product, and copy the <b>Consumer key</b>.</li>
+    </ol>
+    <form class="keyform" id="keyform"><input id="key" type="password" placeholder="Paste your Consumer key" autocomplete="off" required><button class="btn dark" type="submit">Save key</button></form>
+    <details><summary>My subscription uses a different address</summary>
+      <form class="keyform" id="urlform"><input id="railurl" type="url" placeholder="https://api1.raildata.org.uk/…" value="${esc(store.get('la-rail-url', ''))}"><button class="btn" type="submit">Use this address</button></form></details>
+    <p class="msg">The key stays in this browser only.</p>`;
+  $('keyform').addEventListener('submit', e => { e.preventDefault(); const k = $('key').value.trim(); if (k){ store.set('la-rail-key', k); board(st); } });
+  $('urlform').addEventListener('submit', e => {
+    e.preventDefault();
+    const u = $('railurl').value.trim().replace(/\{crs\}.*$/i, '');
+    if (u && !/^https:\/\/[a-z0-9.-]*raildata\.org\.uk\//i.test(u)){ keyHelp(st, 'That address should start with https://api1.raildata.org.uk/'); return; }
+    if (u) store.set('la-rail-url', u); else store.del('la-rail-url');
+    if (store.get('la-rail-key', '')) board(st);
+  });
+}
+async function fetchRail(st){
+  const key = store.get('la-rail-key', '');
+  const custom = store.get('la-rail-url', ''), known = store.get('la-rail-base', '');
+  const bases = [...new Set([custom, known, ...RAIL_APIS].filter(Boolean))];
+  let r, last = '';
+  for (const b of bases){
+    const base = b.replace(/\/[A-Z]{3}\/?(\?.*)?$/, '/').replace(/([^/])$/, '$1/');
+    r = await fetch(base + encodeURIComponent(st.id) + '?numRows=25', {headers: {'x-apikey': key}});
+    if (r.ok){ if (b !== custom) store.set('la-rail-base', b); break; }
+    last = r.status;
+    if (![401, 402, 403, 404].includes(r.status)) break;
+  }
+  if (!r.ok){
+    const e = new Error(last === 402 ? 'National Rail says this key has no active free subscription (error 402).'
+      : last === 401 || last === 403 ? `National Rail refused the key (error ${last}).`
+      : last === 404 ? 'National Rail error 404: your subscription uses an address the app does not know.'
+      : 'National Rail error ' + last + '.');
+    e.keyProblem = [401, 402, 403, 404].includes(last);
+    throw e;
+  }
+  const d = await r.json();
+  st.notices = (f(d, 'nrccMessages') || []).map(m => String(f(m, 'value') ?? m).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  return [...(f(d, 'trainServices') || []), ...(f(d, 'busServices') || [])].map(s => {
+    const std = f(s, 'std'), etd = f(s, 'etd') || '';
+    const dests = (f(s, 'destination') || []).map(x => [f(x, 'locationName'), f(x, 'via')].filter(Boolean).join(' ')).join(' & ');
+    const cancelled = f(s, 'isCancelled') || /cancel/i.test(etd);
+    const plat = f(s, 'platform') || '';
+    const timed = /^\d\d:\d\d$/.test(etd);
+    return {
+      key: f(s, 'serviceID') || std + dests, line: std, lineId: f(s, 'operator') || '', bg: COLORS.rail, fg: '#fff',
+      dest: dests || 'Unknown', group: plat ? 'Platform ' + plat : '', groupLabel: plat ? 'Platform ' + plat : '',
+      sub: [plat ? 'Platform ' + plat : String(f(s, 'serviceType')).toLowerCase() === 'bus' ? 'Replacement bus' : 'Platform not yet shown', f(s, 'operator'), f(s, 'cancelReason') || f(s, 'delayReason')].filter(Boolean).join(' · '),
+      secs: secsUntil(timed ? etd : std) ?? 0,
+      status: cancelled ? '' : etd === 'On time' ? 'On time' : timed ? 'Exp ' + etd : etd,
+      cancelled, late: timed || /delay/i.test(etd)
+    };
+  });
+}
+
+// ---------- shared arrivals board ----------
+async function board(st){
+  const here = view;
+  const refresh = async () => {
+    try {
+      st.rows = st.type === 'rail' ? await fetchRail(st) : await fetchTfl(st);
+      st.at = Date.now(); st.problem = '';
+    } catch(err){
+      st.problem = err.message;
+      if (st.type === 'rail' && err.keyProblem && !st.rows.length){ if (view === here) keyHelp(st, err.message); return false; }
+    }
+    if (view === here) draw(st);
+    return true;
+  };
+  if (await refresh() === false) return;
+  if (SHOT === 'alert'){
+    const a = st.rows.find(r => r.secs > 360);
+    if (a){ alerts.add(a.key); draw(st); toast(`We'll alert you in ${Math.round((a.secs - 120) / 60)} min, about 2 min before it arrives.`); toast.h && clearTimeout(toast.h); }
+  }
+  clearInterval(timer);
+  let n = 0;
+  timer = setInterval(() => {
+    if (view !== here) return;
+    if (++n % (st.type === 'rail' ? 6 : 3) === 0) refresh(); else draw(st);
+  }, 10000);
+}
+function draw(st){
+  const el = $('board'); if (!el) return;
+  const linesHere = [...new Map(st.rows.filter(a => a.lineId).map(a => [a.lineId, a.line])).entries()];
+  const showLines = st.type === 'tfl' && linesHere.length > 1 && linesHere.length <= 12;
+  if (st.line !== 'all' && !linesHere.some(x => x[0] === st.line)) st.line = 'all';
+  const rows1 = st.rows.filter(a => st.line === 'all' || a.lineId === st.line);
+  const groups = [...new Map(rows1.filter(a => a.group).map(a => [a.group, a.groupLabel])).entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, {numeric: true}));
+  if (st.filter !== 'all' && !groups.some(g => g[0] === st.filter)) st.filter = 'all';
+  const shown = rows1.filter(a => st.filter === 'all' || a.group === st.filter).slice(0, 30);
+  const age = st.at ? Math.round((Date.now() - st.at) / 1000) : 0;
+  const saved = isSaved(st);
+  el.innerHTML = `
+    <h3>${st.type === 'rail' ? 'Live departures' : 'Live arrivals'}</h3>
+    <div class="meta"><span>${st.at ? 'Updated ' + age + 's ago' : ''}</span><button type="button" class="btn" id="star">${saved ? '★ Saved' : '☆ Save this stop'}</button></div>
+    ${(st.notices || []).slice(0, 2).map(n => `<div class="notice">${esc(n)}</div>`).join('')}
+    ${st.problem ? `<div class="notice">Couldn't refresh: ${esc(st.problem)}</div>` : ''}
+    ${showLines ? `<div class="chips" data-k="line"><button type="button" data-v="all" class="${st.line === 'all' ? 'on' : ''}">All lines</button>${linesHere.map(([k, t]) => `<button type="button" data-v="${esc(k)}" class="${st.line === k ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>` : ''}
+    ${groups.length > 1 && !(SHOT && groups.length > 4) ?`<div class="chips" data-k="filter"><button type="button" data-v="all" class="${st.filter === 'all' ? 'on' : ''}">All</button>${groups.map(([g, t]) => `<button type="button" data-v="${esc(g)}" class="${st.filter === g ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>` : ''}
+    ${shown.length ? `<ul class="arr">${shown.map((a, i) => row(a, st, i)).join('')}</ul>` : `<p class="msg">${st.type === 'rail' ? 'No departures in the next two hours.' : 'No arrivals predicted right now.'}</p>`}`;
+  el.onclick = e => {
+    const bl = e.target.closest('.bell');
+    if (bl){ const a = shown[+bl.dataset.i]; if (a && !alerts.has(a.key)) remind(a, st); return; }
+    const c = e.target.closest('.chips button');
+    if (c){ st[c.parentNode.dataset.k] = c.dataset.v; draw(st); return; }
+    if (e.target.closest('#star')){ toggleSave(st); draw(st); }
+  };
+}
+// ---------- "Alert me" ----------
+// In the phone app this uses real notifications (they arrive even when the app is closed).
+// In a browser it falls back to a notification while the page stays open.
+const Native = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()
+  ? window.Capacitor.Plugins.LocalNotifications : null;
+const alerts = new Set();
+function toast(text){
+  let t = $('toast');
+  if (!t){ t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = text; t.className = 'show';
+  clearTimeout(toast.h); toast.h = setTimeout(() => { t.className = ''; }, 3500);
+}
+async function remind(a, st){
+  const secs = a.secs - Math.round((Date.now() - st.at) / 1000);
+  const lead = 120;
+  const wait = Math.max(5, secs - lead);
+  const title = `${a.line} to ${a.dest}`;
+  const body = `${secs - wait <= 60 ? 'Arriving now' : 'About ' + Math.round((secs - wait) / 60) + ' min away'} at ${st.name}${a.group ? ' · ' + a.groupLabel : ''}`;
+  try {
+    if (Native){
+      const p = await Native.requestPermissions();
+      if (p.display !== 'granted'){ toast('Notifications are off for this app. Turn them on in Settings.'); return; }
+      await Native.schedule({notifications: [{id: Math.floor(Math.random() * 2e9), title, body, schedule: {at: new Date(Date.now() + wait * 1000)}}]});
+    } else if ('Notification' in window){
+      const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+      if (p !== 'granted'){ toast('Notifications are blocked in this browser.'); return; }
+      setTimeout(() => new Notification(title, {body, icon: 'icon-192.png'}), wait * 1000);
+    } else { toast('This browser cannot show notifications.'); return; }
+    alerts.add(a.key);
+    toast(`We'll alert you ${wait <= 5 ? 'now' : 'in ' + Math.max(1, Math.round(wait / 60)) + ' min'}, about 2 min before it arrives.`);
+    draw(st);
+  } catch(err){ toast("Couldn't set the alert: " + err.message); }
+}
+
+function row(a, st, i){
+  const secs = a.secs - Math.round((Date.now() - st.at) / 1000);
+  const mins = Math.floor(secs / 60);
+  let when = secs < 60 ? 'Due' : mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min';
+  let cls = secs < 60 ? 'due' : a.late ? 'late' : '';
+  if (a.cancelled){ when = 'Cancelled'; cls = 'cancel'; }
+  const on = alerts.has(a.key);
+  const bell = a.cancelled || secs < 30 ? '<span></span>' : `<button type="button" class="bell ${on ? 'on' : ''}" data-i="${i}" aria-label="${on ? 'Alert set' : 'Alert me before it arrives'}" title="${on ? 'Alert set' : 'Alert me 2 min before'}">🔔</button>`;
+  return `<li><span class="badge" style="background:${a.bg};color:${a.fg}">${esc(a.line)}</span><span class="dest">${esc(a.dest)}${a.sub ? `<small>${esc(a.sub)}</small>` : ''}</span><span class="min ${cls}">${esc(when)}${a.status ? `<small>${esc(a.status)}</small>` : ''}</span>${bell}</li>`;
+}
+
+// ---------- saved ----------
+const savedList = () => store.get('la-saved', []);
+const goOf = s => (s.type === 'rail' ? 'rail-' : 'stop-') + s.id;
+function isSaved(st){ return savedList().some(s => s.id === st.id && (s.type || 'tfl') === st.type); }
+function toggleSave(st){
+  const same = s => s.id === st.id && (s.type || 'tfl') === st.type;
+  const list = savedList();
+  store.set('la-saved', list.some(same) ? list.filter(s => !same(s)) : [...list, {type: st.type, id: st.id, name: st.name}]);
+}
+function drawSavedInto(el, compact){
+  const list = savedList();
+  el.innerHTML = list.length ? `<h3>Saved stops</h3><ul class="res">${list.map(s => `<li><button type="button" data-go="${esc(goOf(s))}"><span>${esc(s.name)}</span><small>${s.type === 'rail' ? 'National Rail' : 'Live arrivals'}</small></button></li>`).join('')}</ul>`
+    : compact ? '' : '<p class="msg">Nothing saved yet. Open a stop or station and press Save this stop.</p>';
+}
+function showSaved(){
+  chrome('Saved stops', '', '#009fe0', [{t:'Saved'}]);
+  $('main').innerHTML = '<div id="sv"></div>';
+  drawSavedInto($('sv'), false);
+}
+
+$('forget').addEventListener('click', () => { store.del('la-rail-key'); store.del('la-rail-base'); if (view.startsWith('rail-')) route(); });
+
+loadLines(false).catch(() => {});
+route();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
